@@ -19,9 +19,10 @@ if [ "$current_month" != "12" ] || [ "$current_day" -lt 1 ] || [ "$current_day" 
     christmas_error
 fi
 
-template_file="template.py"
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+template_file="${repo_root}/template.py"
 
-target_dir="${current_year}/day${current_day}"
+target_dir="${repo_root}/${current_year}/day${current_day}"
 mkdir -p "$target_dir"
 
 # Generate new filename
@@ -33,7 +34,7 @@ if [ ! -f "$full_path" ]; then
   cp "$template_file" "$full_path"
 fi
 cd "$target_dir" || exit
-python3 "${new_filename}"
+uv run --project "$repo_root" python "${new_filename}"
 
-# Open files in PyCharm Professional
-pycharm-professional example.txt input.txt "${new_filename}"
+# Open files in PyCharm
+pycharm example.txt input.txt "${new_filename}"
